@@ -9,6 +9,8 @@ LINE = "The most guarded secret in this house is the Wi-Fi password \u2014 taped
 
 
 def main() -> None:
+    if not 1 <= len(LINE) <= 140 or "\n" in LINE or not LINE.strip():
+        raise ValueError("entry line must be a single non-blank line of 1-140 chars")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
